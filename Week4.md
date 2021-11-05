@@ -276,3 +276,193 @@ if __name__ == '__main__':
         p.map(extract,ls)
 
 ```
+## HDFS日志分离及格式预览
+* dfs.DataNode$PacketResponder:
+*  dfs.DataNode$DataTransfer:
+* dfs.DataBlockScanner:
+```json
+{
+    "date":"081109",
+    "time":"215913",
+    "num":"13",
+    "degree":"INFO",
+    "node":"dfs.DataBlockScanner",
+    "verification":"succeeded",
+    "block":"9073992586687739851"
+}
+```
+* dfs.DataNode$BlockReceiver:
+```json
+{
+    "date":"081109",
+    "time":"204530",
+    "num":"526",
+    "degree":"INFO",
+    "node":"dfs.DataNode$BlockReceiver",
+    "block":"3842070622043972712",
+    "action":{
+        "condition":null,
+        "Exception":null,
+        "message":null,
+        "range":null,
+        "offset":null,
+        "src":null,
+        "dst":null,
+        "timeout":null
+    },
+    "#action":[
+        {
+            "condition":"Exception",
+            "Exception":"IOException",
+            "message":"Connection reset",
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Exception",
+            "Exception":"EOFException",
+            "message":null,
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Receiving",
+            "Exception":null,
+            "message":"empty packet",
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Exception",
+            "Exception":"InterruptedIOException",
+            "message":"Interruped",
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Changing",
+            "Exception":null,
+            "message":"block file offset",
+            "range":"30867456",
+            "offset":"241159",
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Exception",
+            "Exception":null,
+            "message":"writing block",
+            "range":null,
+            "offset":null,
+            "src":"10.250.13.188:50010",
+            "dst":"10.251.39.160:50010",
+            "timeout":null
+        },
+        {
+            "condition":"Exception",
+            "Exception":"InterruptedIOException",
+            "message":"Interruped while waiting for IO",
+            "range":null,
+            "offset":null,
+            "src":"10.250.13.188:58401",
+            "dst":"10.251.39.160:50010",
+            "timeout":"489959"
+        },
+        {
+            "condition":"Exception",
+            "Exception":"SocketTimeoutException",
+            "message":"waiting to write",
+            "range":null,
+            "offset":null,
+            "src":"10.250.13.188:58401",
+            "dst":"10.251.39.160:50010",
+            "timeout":"490000"
+        },
+        {
+            "condition":"Exception",
+            "Exception":"ClosedByInterruptException",
+            "message":null,
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        },
+        {
+            "condition":"Exception",
+            "Exception":"IOException",
+            "message":"Broken pipe",
+            "range":null,
+            "offset":null,
+            "src":null,
+            "dst":null,
+            "timeout":null
+        }
+    ]
+}
+```
+* dfs.FSDataset:
+* dfs.DataNode:
+```json
+{
+    "date":"081109",
+    "time":"215913",
+    "num":"19",
+    "degree":"INFO",
+    "node":"dfs.DataNode",
+    "src":"10.250.19.227:50010",
+    "dst":["10.250.11.53:50010",
+        "10.251.107.19:50010"
+        ],
+    "condition":"transfer",
+    "block":"9073992586687739851"
+}
+```
+* dfs.DataNode$DataXceiver:
+```json
+{
+    "date":"081109",
+    "time":"215913",
+    "num":"146",
+    "degree":"INFO",
+    "node":"dfs.DataNode$DataXceiver",
+    "condition":"Receiving/Received/Served/serving/writeBlock",
+    "src":"10.250.19.227:50010",
+    "dst":"10.250.11.53:50010",
+    "block":"9073992586687739851",
+    "state":"expection/null",
+    "size":"null/91178",
+    "IOconfig":"IOException/null",
+    "IOmessage":"not read/null"
+}
+```
+* dfs.FSNamesystem:
+```json
+{
+    "date":"081109",
+    "time":"203518",
+    "num":"35",
+    "degree":"INFO",
+    "node":"dfs.FSNamesystem",
+    "location":"addStoredBlock/allocateBlock/replicate/delete",
+    "condition":"blockMap updated/null",
+    "file":"(/user/root/rand/_temporary/_task_200811092030_0001_m_000111_0/part-00111)(allocateBlock才会输出)",
+    "block":"9073992586687739851/null",
+    "src":"10.251.31.5:50010/null",
+    "dst":"10.251.39.179:50010",
+    "size":"11977/null"
+}
+```
