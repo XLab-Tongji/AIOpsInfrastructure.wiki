@@ -278,7 +278,35 @@ if __name__ == '__main__':
 ```
 ## HDFS日志分离及格式预览
 * dfs.DataNode$PacketResponder:
+```json
+{
+    "date":"081109",
+    "time":"203518",
+    "num":"35",
+    "degree":"INFO",
+    "node":"dfs.DataNode$PacketResponder",
+    "condition":"Received block/PacketResponder",
+    "block":"9073992586687739851",
+    "src":"10.250.14.196/null",
+    "size":"67108864/null"
+}
+```
 *  dfs.DataNode$DataTransfer:
+```json
+{
+    "date":"081109",
+    "time":"215913",
+    "num":"147",
+    "degree":"WARN/INFO",
+    "node":"dfs.DataNode$DataTransfer",
+    "src":"10.250.19.227:50010",
+    "dst":"10.250.11.53:50010",
+    "block":"9073992586687739851",
+    "state":"Failed/Transmitted",
+    "IOconfig":"IOException/null",
+    "IOmessage":"Connection reset/null"
+}
+```
 * dfs.DataBlockScanner:
 ```json
 {
@@ -415,6 +443,18 @@ if __name__ == '__main__':
 }
 ```
 * dfs.FSDataset:
+```json
+{
+    "date":"081109",
+    "time":"215913",
+    "num":"18",
+    "degree":"INFO",
+    "node":"dfs.FSDataset",
+    "condition":"Deleting",
+    "file":"/mnt/hadoop/dfs/data/current/blk_-7474012484907592424",
+    "block":"9073992586687739851"
+}
+```
 * dfs.DataNode:
 ```json
 {
